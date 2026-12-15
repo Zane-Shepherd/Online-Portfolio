@@ -92,7 +92,7 @@
                         margin-top: 2%;
                         margin-bottom: 2%;
                     }
-                    #slide1, #slide2, #slide3, #slide4, #slide5, #slide6 {
+                    #slide1, #slide2, #slide3, #slide4, #slide5, #slide6, #slide7, #slide8 {
                         border-radius: 2%;
                         background-color: rgb(64, 64, 64);
                         position: relative;
@@ -109,11 +109,24 @@
                         margin-right: 1.5%;
                         z-index: 1;
                     }
-                    #slide1, #slide3, #slide5 {
+                    #slide1, #slide3, #slide5, #slide7 {
                         float: left;
                     }
-                    #slide2, #slide4, #slide6 {
+                    #slide2, #slide4, #slide6, #slide8 {
                         float: right;          
+                    }
+                    .placeholder-image {
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border: 2px dashed rgb(179, 179, 179);
+                        border-radius: 10%;
+                        color: rgb(179, 179, 179);
+                        font-family: Calibri;
+                        font-size: 3vh;
+                        box-sizing: border-box;
                     }
                     #pictures {
                         border-radius: 10%;
@@ -121,7 +134,7 @@
                         justify-content: center;
                         height:70%;
                     }
-                    .myslides1, .myslides2, .myslides3, .myslides4, .myslides5, .myslides6{
+                    .mySlides1, .mySlides2, .mySlides3, .mySlides4, .mySlides5, .mySlides6, .mySlides7, .mySlides8{
                         width:100%;
                         height:100%;
                         object-fit: contain;
@@ -186,6 +199,84 @@
             <div id="title">Zane Shepherd: Online Portfolio</div>
         </h1>
 
+        <div id="slide7">
+            <div id="subtitle">
+                <h2><a href="ExternalDiffDrive.html">Externally Propelled Differential Drive</a></h2>
+            </div>
+            <div id="pictures">
+                <img class="mySlides7" src="images/cartdimensions.png">
+                <img class="mySlides7" src="images/NewSchematic.png">
+                <img class="mySlides7" src="images/LG2.png">
+                <img class="mySlides7" src="images/InOutGraphs.png">
+                <img class="mySlides7" src="images/xy.png">
+                <img class="mySlides7" src="images/stresstest.png">
+                <div id="buttons">
+                    <button id="buttonleft" onclick="plusDivs7(-1)">&#10094;</button>
+                    <button id="buttonright" onclick="plusDivs7(1)">&#10095;</button>
+                </div>
+            </div>
+            <div id="bottomtext">
+                <h3>Propeller powered differential drive modelled using linear graph theory and programmed to enable path following.</h3>
+            </div>
+        </div>
+        <script>
+            var slideIndex7 = 1;
+            showDivs7(slideIndex7);
+
+            function plusDivs7(n) {
+                showDivs7(slideIndex7 += n);
+            }
+
+            function showDivs7(n) {
+                var i;
+                var x = document.getElementsByClassName("mySlides7");
+                if (n > x.length) {slideIndex7 = 1}
+                if (n < 1) {slideIndex7 = x.length}
+                for (i = 0; i < x.length; i++) {
+                    x[i].style.display = "none";
+                }
+                x[slideIndex7 - 1].style.display = "block";
+            }
+        </script>
+
+        <div id="slide8">
+            <div id="subtitle">
+                <h2><a href="RLpathPlanning.html">UAS Path Following RL Controller</a></h2>
+            </div>
+            <div id="pictures">
+                <img class="mySlides8" src="images/3D_path_following_Q.png">
+                <img class="mySlides8" src="images/Params_Q_long.png">
+                <img class="mySlides8" src="images/3D_Q_rand.png">
+                <img class="mySlides8" src="images/Q_randparams.png">
+                <div id="buttons">
+                    <button id="buttonleft" onclick="plusDivs8(-1)">&#10094;</button>
+                    <button id="buttonright" onclick="plusDivs8(1)">&#10095;</button>
+                </div>
+            </div>
+            <div id="bottomtext">
+                <h3>Disturbance rejection and optimal path following in 3-dimensions for generalized UAS through Q-learning optimal adaptive control</h3>
+            </div>
+        </div>
+        <script>
+            var slideIndex8 = 1;
+            showDivs8(slideIndex8);
+
+            function plusDivs8(n) {
+                showDivs8(slideIndex8 += n);
+            }
+
+            function showDivs8(n) {
+                var i;
+                var x = document.getElementsByClassName("mySlides8");
+                if (n > x.length) {slideIndex8 = 1}
+                if (n < 1) {slideIndex8 = x.length}
+                for (i = 0; i < x.length; i++) {
+                    x[i].style.display = "none";
+                }
+                x[slideIndex8 - 1].style.display = "block";
+            }
+        </script>
+
         <div id="slide1">
             <div id="subtitle">
             <a href="MultiSpectralTurret"> Multi Spectral Turret</a>
@@ -199,7 +290,7 @@
                 </div> -->
             </div>
             <div id="bottomtext">
-            <h3>4th year capstone project in assosciation with ING Avionics.</h3>
+            <h3>Undergraduate capstone project in association with ING Avionics.</h3>
             </div>
         </div>
         <!-- <script>
@@ -277,7 +368,7 @@
                 </div>
             </div>
             <div id="bottomtext">
-            <h3>4th year mechatronics project in assosciation with UOttawa Mars Rover.</h3>
+            <h3>Undergraduate mechatronics project in assosciation with UOttawa Mars Rover.</h3>
             </div>
         </div>
         <script>
@@ -316,7 +407,7 @@
                 </div>
             </div>
             <div id="bottomtext">
-            <h3>Second year design project focused exclusively on 3D modeling with no physical build</h3>
+            <h3>Early-undergraduate design project focused exclusively on 3D modeling with no physical build</h3>
             </div>
         </div>
         <script>
@@ -359,7 +450,7 @@
                 </div>
             </div>
             <div id="bottomtext">
-                <h3>First year design project focused on JavaScript code and app design</h3>
+                <h3>Early-undergraduate design project focused on JavaScript code and app design</h3>
             </div>
         </div>
         <script>
@@ -402,7 +493,7 @@
                         </div>
                     </div>
                     <div id="bottomtext">
-                        <h3>Second year design project focused on integrating physical design and arduino functionality</h3>
+                        <h3>Early-undergraduate design project focused on integrating physical design and arduino functionality</h3>
                     </div>
         </div>
         <script>

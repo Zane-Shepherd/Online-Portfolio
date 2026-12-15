@@ -1,0 +1,140 @@
+<html>
+    <head>
+        <title>ExternalDiffDrive</title>
+        <style>
+            body { height: 100%; margin: 0; background-color: rgb(18, 18, 18); overflow-y: auto; }
+            h1 { font-size: 7vh; color: rgb(255,255,255); font-family: Garamond; }
+            h3 {
+                font-size: 2.35vh;
+                font-family: Calibri;
+                color: rgb(179,179,179);
+                margin: 1% 5%;
+                align-self: center;
+            }
+            #TopBar {
+                width: 100%;
+                height: 9%;
+                background-color: rgb(24,24,24);
+                display: flex;
+                flex-direction: row-reverse;
+                position: sticky;
+                top: 0;
+                z-index: 2;
+            }
+            .links { margin-right: 2%; }
+            .email, .resume, .linkedin {
+                background-color: rgb(24,24,24);
+                width: max-content;
+                height: 100%;
+                text-align: center;
+                border: 0;
+            }
+            .email { margin-right: 3%; padding-top: 4%; }
+            .email:hover, .resume:hover, .linkedin:hover { background-color: rgb(40,40,40); }
+            #title { text-align: center; margin: 1% 2%; }
+            #pictures {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                height: 60%;
+                max-height: 100%;
+                max-width: 100%;
+                margin: 0 10%;
+                position: relative;
+                box-sizing: border-box;
+            }
+            .mySlides2 { height: 100%; width: auto; max-width: 80%; object-fit: contain; }
+            #subtitle {
+                display: flex;
+                justify-content: center;
+                font-size: 2.2vh;
+                font-family: Calibri;
+                font-style: italic;
+                margin: 1.5% 0 3%;
+                text-align: center;
+                color: rgb(179,179,179);
+            }
+            #buttons {
+                display: flex;
+                position: absolute;
+                top: 0;
+                width: 90%;
+                height: 100%;
+                justify-content: space-between;
+                align-items: center;
+            }
+            #buttonleft, #buttonright { padding: 0.5em; font-size: 1.5em; }
+            #bottomtext { display: flex; flex-direction: column; justify-content: center; }
+        </style>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    </head>
+    <body id="body">
+        <div id="TopBar">
+            <a class="links" href="mailto:zshep015@uottawa.ca">
+                <button class="email">
+                    <i class="fa fa-envelope" style="color:rgb(179,179,179); font-size:5.5vh;"></i>
+                    <h3>email</h3>
+                </button>
+            </a>
+            <a class="links" href="images/ZaneShepherd_Resume_forGithub.pdf" target="_blank">
+                <button class="resume">
+                    <i class="fa fa-file-text" style="color:rgb(179,179,179); font-size:4.9vh; padding-top:13%;"></i>
+                    <h3>resume</h3>
+                </button>
+            </a>
+            <a class="links" href="https://www.linkedin.com/in/zane-shepherd-430322260/">
+                <button class="linkedin">
+                    <i class="fa fa-linkedin-square" style="color:rgb(179,179,179); font-size:4.9vh; padding-top:13%;"></i>
+                    <h3>linkedin</h3>
+                </button>
+            </a>
+        </div>
+        <h1><div id="title">Externally Propelled Differential Drive</div></h1>
+        <div id="pictures">
+            <img class="mySlides2" src="images/cartdimensions.png" alt="Cart dimensions">
+            <img class="mySlides2" src="images/NewSchematic.png" alt="System schematic">
+            <img class="mySlides2" src="images/LG2.png" alt="Linear graph model">
+            <img class="mySlides2" src="images/InOutGraphs.png" alt="Input and output graphs">
+            <img class="mySlides2" src="images/xy.png" alt="XY path plot">
+            <img class="mySlides2" src="images/stresstest.png" alt="Stress test results">
+            <div id="subtitle"></div>
+            <div id="buttons">
+                <button id="buttonleft" onclick="plusDivs2(-1)" aria-label="Previous image">&#10094;</button>
+                <button id="buttonright" onclick="plusDivs2(1)" aria-label="Next image">&#10095;</button>
+            </div>
+        </div>
+        <script>
+            var slideIndex2 = 1;
+            var subtitles = [
+                "Cart dimensions",
+                "System schematic",
+                "Linear graph model",
+                "Input and output graphs",
+                "XY path plot",
+                "Stress test results"
+            ];
+
+            showDivs2(slideIndex2);
+
+            function plusDivs2(n) {
+                showDivs2(slideIndex2 += n);
+            }
+
+            function showDivs2(n) {
+                var i;
+                var x = document.getElementsByClassName("mySlides2");
+                if (n > x.length) {slideIndex2 = 1}
+                if (n < 1) {slideIndex2 = x.length}
+                for (i = 0; i < x.length; i++) {
+                    x[i].style.display = "none";
+                }
+                x[slideIndex2 - 1].style.display = "block";
+                document.getElementById("subtitle").innerText = subtitles[slideIndex2 - 1];
+            }
+        </script>
+        <div id="bottomtext">
+            <h3>Propeller powered differential drive modelled using linear graph theory and programmed to enable path following. The main structure was modified from an ackermann-steered cart with rear-wheel drive and the control system was programmed on a Raspberry-Pi board.</h3>
+        </div>
+    </body>
+</html>
