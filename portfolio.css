@@ -6,8 +6,8 @@
     --border: rgba(176, 199, 218, 0.14);
     --text: #eef4f7;
     --muted: #a6b6c3;
-    --accent: #73e0c0;
-    --accent-strong: #a2f1d8;
+    --accent: #aeb6bf;
+    --accent-strong: #d3d8de;
 }
 
 * {
@@ -30,7 +30,7 @@ body#body {
     gap: 1.35rem;
     overflow-x: hidden;
     background:
-        radial-gradient(ellipse at 50% -18rem, rgba(62, 132, 124, 0.2), transparent 42rem),
+        radial-gradient(ellipse at 50% -18rem, rgba(170, 179, 188, 0.1), transparent 42rem),
         var(--page);
     color: var(--text);
     font-family: Inter, "Segoe UI", Arial, sans-serif;
@@ -133,7 +133,7 @@ h1 {
     width: 3.5rem;
     height: 3px;
     border-radius: 99px;
-    background: linear-gradient(90deg, var(--accent), #8cb8f5);
+    background: linear-gradient(90deg, var(--accent), #d3d8de);
     content: "";
     transform: translateX(-50%);
 }
@@ -202,7 +202,7 @@ h3 {
 #slide6:hover,
 #slide7:hover,
 #slide8:hover {
-    border-color: rgba(115, 224, 192, 0.42);
+    border-color: rgba(190, 198, 206, 0.3);
     box-shadow: 0 1.25rem 2.75rem rgba(0, 0, 0, 0.26);
     transform: translateY(-3px);
 }
@@ -254,10 +254,30 @@ h3 {
 
 #pictures img {
     grid-area: 1 / 1;
+    justify-self: center;
     width: 100%;
     height: 100%;
     min-height: 0;
     object-fit: contain;
+}
+
+body#body > #pictures {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body#body > #pictures #buttons {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    width: 80%;
+    height: 100%;
+    justify-self: center;
+    align-self: stretch;
+    margin: 0;
+    padding: 0;
 }
 
 #slide1 #pictures,
